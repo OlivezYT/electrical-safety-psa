@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Don't Overload Your Outlets | Grade 9 Safety PSA</title>
+  <style>
+    /* Compact, clean dark-mode styling for a Grade 9 science project */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0b0e14;
+      color: #f3f4f6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Compact Header */
+    header {
+      background: #131822;
+      border: 1px solid #232b3b;
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #38bdf8;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      line-height: 1.2;
+    }
+
+    h1 span {
+      color: #facc15;
+    }
+
+    header p {
+      color: #9ca3af;
+      font-size: 0.92rem;
+    }
+
+    /* Card Box */
+    .card {
+      background: #131822;
+      border: 1px solid #232b3b;
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #f9fafb;
+    }
+
+    .temp-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    /* 3-Button Wire Heat Toggle */
+    .toggle-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      background: #0b0e14;
+      border: 1px solid #283142;
+      color: #d1d5db;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: #4b5563;
+    }
+
+    .btn.active-normal {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: #22c55e;
+      color: #86efac;
+    }
+
+    .btn.active-warn {
+      background: rgba(250, 204, 21, 0.15);
+      border-color: #facc15;
+      color: #fde047;
+    }
+
+    .btn.active-danger {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+
+    /* Visual Wire Bar */
+    .wire-box {
+      background: #0b0e14;
+      border: 1px solid #232b3b;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .wire-track {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .plug-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #9ca3af;
+      white-space: nowrap;
+    }
+
+    .wire-bar {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+      transition: all 0.25s ease;
+    }
+
+    .wire-text {
+      font-size: 0.9rem;
+      color: #d1d5db;
+      line-height: 1.45;
+    }
+
+    /* 2x2 Clickable Mistakes Grid */
+    .mistakes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .mistake-card {
+      background: #0b0e14;
+      border: 1px solid #232b3b;
+      border-left: 3px solid #facc15;
+      border-radius: 10px;
+      padding: 13px 15px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .mistake-card:hover {
+      border-color: #38bdf8;
+      background: #101520;
+    }
+
+    .mistake-card.open {
+      border-color: #38bdf8;
+      border-left-color: #38bdf8;
+    }
+
+    .mistake-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mistake-top h3 {
+      font-size: 0.94rem;
+      color: #f9fafb;
+    }
+
+    .mistake-hint {
+      font-size: 0.74rem;
+      color: #38bdf8;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .mistake-detail {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #1e2533;
+      font-size: 0.84rem;
+      color: #9ca3af;
+      line-height: 1.42;
+    }
+
+    .mistake-card.open .mistake-detail {
+      display: block;
+    }
+
+    .mistake-detail strong {
+      color: #facc15;
+    }
+
+    /* 2-Question Quick Safety Check */
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-item {
+      background: #0b0e14;
+      border: 1px solid #232b3b;
+      border-radius: 10px;
+      padding: 12px 15px;
+    }
+
+    .quiz-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .quiz-question {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #f3f4f6;
+    }
+
+    .quiz-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .quiz-btns .btn {
+      padding: 6px 16px;
+      font-size: 0.84rem;
+    }
+
+    .quiz-answer {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: #9ca3af;
+    }
+
+    /* Footer with 3 Key Rules + Citations */
+    .bottom-bar {
+      background: #131822;
+      border: 1px solid #232b3b;
+      border-radius: 12px;
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-rules {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .footer-rule {
+      background: #0b0e14;
+      border: 1px solid #232b3b;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: #d1d5db;
+    }
+
+    .footer-rule span {
+      color: #facc15;
+      font-weight: 700;
+    }
+
+    .sources {
+      border-top: 1px solid #232b3b;
+      padding-top: 8px;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    @media (max-width: 680px) {
+      .mistakes-grid,
+      .footer-rules,
+      .toggle-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app">
+    <!-- 1. Short Hero Header -->
+    <header>
+      <div class="tag">Grade 9 Science • Electrical Safety PSA</div>
+      <h1>Don't Overload <span>Your Outlets</span></h1>
+      <p>Plugging too many devices into one outlet or power bar pushes too much current through the wires, heating them up until they can spark a fire.</p>
+    </header>
+
+    <!-- 2. Interactive "What Happens Inside the Wall?" 3-Stage Visualizer -->
+    <section class="card">
+      <div class="card-header-row">
+        <div class="card-title">What Happens Inside the Wall?</div>
+        <span id="tempBadge" class="temp-badge">Wire Temp: ~25°C (Cool)</span>
+      </div>
+      <div class="toggle-row">
+        <button type="button" id="btnNormal" class="btn active-normal" onclick="setLevel('normal')">1. Normal</button>
+        <button type="button" id="btnWarn" class="btn" onclick="setLevel('warn')">2. Overloaded</button>
+        <button type="button" id="btnDanger" class="btn" onclick="setLevel('danger')">3. Danger / Fire</button>
+      </div>
+
+      <div class="wire-box">
+        <div class="wire-track">
+          <span class="plug-label">Wall Outlet</span>
+          <div id="wireBar" class="wire-bar"></div>
+          <span class="plug-label">Power Bar</span>
+        </div>
+        <p id="wireText" class="wire-text">
+          <strong>Safe Current:</strong> A few light devices (like a phone charger and lamp) run smoothly. The copper wire inside the wall stays cool and safe.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. 4 Compact Clickable "Common Setup Mistakes" Cards (2x2 Grid) -->
+    <section class="card">
+      <div class="card-header-row">
+        <div class="card-title">Common Setup Mistakes (Tap a Card to Check)</div>
+      </div>
+      <div class="mistakes-grid">
+        <button type="button" class="mistake-card" onclick="toggleMistake(this)">
+          <div class="mistake-top">
+            <h3>1. Daisy-Chaining Power Bars</h3>
+            <span class="mistake-hint">Tap to reveal</span>
+          </div>
+          <div class="mistake-detail">
+            <strong>Why it's bad:</strong> Plugging one power bar into another doesn't add extra power—it overloads the first cord.<br />
+            <strong>Quick fix:</strong> Always plug each power bar directly into its own wall outlet.
+          </div>
+        </button>
+
+        <button type="button" class="mistake-card" onclick="toggleMistake(this)">
+          <div class="mistake-top">
+            <h3>2. Space Heaters on Strips</h3>
+            <span class="mistake-hint">Tap to reveal</span>
+          </div>
+          <div class="mistake-detail">
+            <strong>Why it's bad:</strong> Heaters pull huge amounts of electricity that can melt a plastic power bar in minutes.<br />
+            <strong>Quick fix:</strong> Plug heaters, hair dryers, and mini-fridges straight into the wall alone.
+          </div>
+        </button>
+
+        <button type="button" class="mistake-card" onclick="toggleMistake(this)">
+          <div class="mistake-top">
+            <h3>3. Cords Under Rugs / Beds</h3>
+            <span class="mistake-hint">Tap to reveal</span>
+          </div>
+          <div class="mistake-detail">
+            <strong>Why it's bad:</strong> Rugs and furniture trap heat and pinch wires so they can't cool down.<br />
+            <strong>Quick fix:</strong> Keep cords uncovered in open air where you can see them.
+          </div>
+        </button>
+
+        <button type="button" class="mistake-card" onclick="toggleMistake(this)">
+          <div class="mistake-top">
+            <h3>4. Cheap / Damaged Cords</h3>
+            <span class="mistake-hint">Tap to reveal</span>
+          </div>
+          <div class="mistake-detail">
+            <strong>Why it's bad:</strong> Frayed wires or uncertified knockoff chargers can short-circuit and spark.<br />
+            <strong>Quick fix:</strong> Toss cracked cords right away and look for CSA or UL safety labels.
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. 2-Question Quick Safety Check -->
+    <section class="card">
+      <div class="card-header-row">
+        <div class="card-title">Quick Safety Check</div>
+      </div>
+      <div class="quiz-list">
+        <div class="quiz-item">
+          <div class="quiz-row">
+            <span class="quiz-question">1. Is it safe to plug a space heater into a power bar?</span>
+            <div class="quiz-btns">
+              <button type="button" id="q1Yes" class="btn" onclick="checkQuiz(1, true)">Yes</button>
+              <button type="button" id="q1No" class="btn" onclick="checkQuiz(1, false)">No</button>
+            </div>
+          </div>
+          <div id="q1Feedback" class="quiz-answer">Pick Yes or No to check your answer.</div>
+        </div>
+
+        <div class="quiz-item">
+          <div class="quiz-row">
+            <span class="quiz-question">2. Does plugging a power bar into another power bar give you more safe power?</span>
+            <div class="quiz-btns">
+              <button type="button" id="q2Yes" class="btn" onclick="checkQuiz(2, true)">Yes</button>
+              <button type="button" id="q2No" class="btn" onclick="checkQuiz(2, false)">No</button>
+            </div>
+          </div>
+          <div id="q2Feedback" class="quiz-answer">Pick Yes or No to check your answer.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Clean Footer with 3 Key Rules + Citations -->
+    <footer class="bottom-bar">
+      <div class="footer-rules">
+        <div class="footer-rule"><span>Rule 1:</span> One high-wattage appliance per wall outlet.</div>
+        <div class="footer-rule"><span>Rule 2:</span> Never daisy-chain power bars or extension cords.</div>
+        <div class="footer-rule"><span>Rule 3:</span> Unplug warm cords or replace damaged ones right away.</div>
+      </div>
+      <div class="sources">Sources: BC Hydro Electrical Safety &amp; Electrical Safety Foundation International (ESFI)</div>
+    </footer>
+  </main>
+
+  <script>
+    // Updates the visual wire bar color, temperature badge, and 2-sentence explanation
+    function setLevel(level) {
+      const wireBar = document.getElementById('wireBar');
+      const wireText = document.getElementById('wireText');
+      const tempBadge = document.getElementById('tempBadge');
+
+      document.getElementById('btnNormal').className = 'btn';
+      document.getElementById('btnWarn').className = 'btn';
+      document.getElementById('btnDanger').className = 'btn';
+
+      if (level === 'normal') {
+        document.getElementById('btnNormal').classList.add('active-normal');
+        wireBar.style.background = '#22c55e';
+        wireBar.style.boxShadow = '0 0 10px rgba(34, 197, 94, 0.45)';
+        tempBadge.textContent = 'Wire Temp: ~25°C (Cool)';
+        tempBadge.style.background = 'rgba(34, 197, 94, 0.15)';
+        tempBadge.style.color = '#86efac';
+        tempBadge.style.borderColor = 'rgba(34, 197, 94, 0.4)';
+        wireText.innerHTML = '<strong>Safe Current:</strong> A few light devices (like a phone charger and lamp) run smoothly. The copper wire inside the wall stays cool and safe.';
+      } else if (level === 'warn') {
+        document.getElementById('btnWarn').classList.add('active-warn');
+        wireBar.style.background = '#facc15';
+        wireBar.style.boxShadow = '0 0 14px rgba(250, 204, 21, 0.6)';
+        tempBadge.textContent = 'Wire Temp: ~65°C (Hot)';
+        tempBadge.style.background = 'rgba(250, 204, 21, 0.15)';
+        tempBadge.style.color = '#fde047';
+        tempBadge.style.borderColor = 'rgba(250, 204, 21, 0.45)';
+        wireText.innerHTML = '<strong>Too Much Electricity = Heat:</strong> Forcing a PC, monitors, and heavy gear through one cord builds electrical resistance. The wire gets hot and weakens its protective plastic coating.';
+      } else {
+        document.getElementById('btnDanger').classList.add('active-danger');
+        wireBar.style.background = '#ef4444';
+        wireBar.style.boxShadow = '0 0 18px rgba(239, 68, 68, 0.85)';
+        tempBadge.textContent = 'Wire Temp: 150°C+ (Fire Risk)';
+        tempBadge.style.background = 'rgba(239, 68, 68, 0.18)';
+        tempBadge.style.color = '#fca5a5';
+        tempBadge.style.borderColor = 'rgba(239, 68, 68, 0.5)';
+        wireText.innerHTML = '<strong>Melted Plastic = Fire:</strong> Extreme heat melts the insulation around the copper wires. Exposed wires can spark and ignite carpets, bedding, or walls.';
+      }
+    }
+
+    // Expands or collapses a Common Setup Mistake card
+    function toggleMistake(card) {
+      const isOpen = card.classList.toggle('open');
+      const hint = card.querySelector('.mistake-hint');
+      hint.textContent = isOpen ? 'Tap to close' : 'Tap to reveal';
+    }
+
+    // Handles the 2-question safety check
+    function checkQuiz(questionNum, saidYes) {
+      const fb = document.getElementById('q' + questionNum + 'Feedback');
+      const btnYes = document.getElementById('q' + questionNum + 'Yes');
+      const btnNo = document.getElementById('q' + questionNum + 'No');
+
+      btnYes.className = 'btn';
+      btnNo.className = 'btn';
+
+      if (questionNum === 1) {
+        if (saidYes) {
+          btnYes.classList.add('active-danger');
+          fb.style.color = '#fca5a5';
+          fb.textContent = 'Not safe! Space heaters draw too much power for a power bar and can melt it or start a fire.';
+        } else {
+          btnNo.classList.add('active-normal');
+          fb.style.color = '#86efac';
+          fb.textContent = 'Correct! Space heaters pull massive power and must always plug straight into a wall outlet alone.';
+        }
+      } else if (questionNum === 2) {
+        if (saidYes) {
+          btnYes.classList.add('active-danger');
+          fb.style.color = '#fca5a5';
+          fb.textContent = 'Nope! Daisy-chaining only adds more plugs, not more electricity—forcing all that current through one wire overheats it.';
+        } else {
+          btnNo.classList.add('active-normal');
+          fb.style.color = '#86efac';
+          fb.textContent = 'Correct! All the electricity still travels through the first cord, which easily overloads it.';
+        }
+      }
+    }
+  </script>
+</body>
+</html>
